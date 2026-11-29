@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Images, PlayCircle, Plus, Trash2, Upload } from 'lucide-react';
 import { Modal, ConfirmDialog, PageHeader, Button, EmptyState, Field, inputClass, Badge } from '@/components/admin/ui';
+import { useBulkSelect, useBulkDelete, BulkBar, BulkCheckbox } from '@/components/admin/bulk';
 import VideoLightbox from '@/components/VideoLightbox';
 import { isYouTubeUrl } from '@/lib/youtube';
 import LocationFields from '@/components/admin/LocationFields';
@@ -39,6 +40,9 @@ export default function AdminGalleryPage() {
   useEffect(() => {
     load();
   }, []);
+
+  const bulk = useBulkSelect(items);
+  const bulkDel = useBulkDelete({ basePath: '/api/gallery', bulk, onDone: load, noun: 'gallery item' });
 
   const openAdd = () => {
     setForm(emptyForm);
@@ -126,12 +130,20 @@ export default function AdminGalleryPage() {
       ) : items.length === 0 ? (
         <EmptyState icon={Images} title="No gallery items yet" description="Upload a photo or video to see it live on the site." />
       ) : (
+        <>
+        <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-ink-soft">
+          <BulkCheckbox header checked={bulk.allSelected} indeterminate={bulk.someSelected} onChange={bulk.toggleAll} />
+          Select all
+        </div>
+        <BulkBar bulk={bulk} onDelete={bulkDel.ask} />
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {items.map((item) => (
             <div
               key={item.id}
               onClick={() => item.type === 'video' && item.videoUrl && setPreviewItem(item)}
-              className={`group relative aspect-square overflow-hidden rounded-2xl border border-ink/8 bg-white shadow-card ${
+              className={`group relative aspect-square overflow-hidden rounded-2xl border bg-white shadow-card ${
+                bulk.isSelected(item.id) ? 'border-saffron ring-2 ring-saffron' : 'border-ink/8'
+              } ${
                 item.type === 'video' && item.videoUrl ? 'cursor-pointer' : ''
               }`}
             >
@@ -147,7 +159,10 @@ export default function AdminGalleryPage() {
                   <PlayCircle size={30} className="text-white drop-shadow" />
                 </span>
               )}
-              <span className="absolute left-2 top-2">
+              <span className="absolute left-2 top-2 z-10 flex items-center gap-1.5">
+                <span className="rounded-md bg-white/90 p-1.5 shadow">
+                  <BulkCheckbox checked={bulk.isSelected(item.id)} onChange={() => bulk.toggle(item.id)} />
+                </span>
                 <Badge tone={item.type === 'video' ? 'banyan' : 'saffron'}>{item.type}</Badge>
               </span>
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent p-3 opacity-0 transition-opacity group-hover:opacity-100">
@@ -165,6 +180,7 @@ export default function AdminGalleryPage() {
             </div>
           ))}
         </div>
+        </>
       )}
 
       <Modal open={modalOpen} onClose={() => setModalOpen(false)} title="Upload to Gallery" maxWidth="max-w-lg">
@@ -311,6 +327,8 @@ export default function AdminGalleryPage() {
           </div>
         </form>
       </Modal>
+
+      {bulkDel.dialog}
 
       <ConfirmDialog
         open={!!deleteTarget}

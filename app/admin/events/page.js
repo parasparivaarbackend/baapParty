@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { CalendarDays, Pencil, PlayCircle, Plus, Trash2 } from 'lucide-react';
 import { Modal, ConfirmDialog, PageHeader, Button, EmptyState, Field, inputClass, Badge } from '@/components/admin/ui';
+import { useBulkSelect, useBulkDelete, BulkBar, BulkCheckbox } from '@/components/admin/bulk';
 import MediaField from '@/components/admin/MediaField';
 import LocationFields from '@/components/admin/LocationFields';
 import VideoLightbox from '@/components/VideoLightbox';
@@ -49,6 +50,9 @@ export default function AdminEventsPage() {
   useEffect(() => {
     load();
   }, []);
+
+  const bulk = useBulkSelect(events);
+  const bulkDel = useBulkDelete({ basePath: '/api/events', bulk, onDone: load, noun: 'event' });
 
   const openAdd = () => {
     setEditing(null);
@@ -152,10 +156,15 @@ export default function AdminEventsPage() {
           description="Add your first rally or conference to see it live on the site."
         />
       ) : (
+        <>
+        <BulkBar bulk={bulk} onDelete={bulkDel.ask} />
         <div className="overflow-x-auto rounded-2xl border border-ink/8 bg-white shadow-card">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-ink/8 bg-ivory/60 text-xs font-bold uppercase tracking-wide text-ink-soft">
               <tr>
+                <th className="w-10 py-3.5 pl-5">
+                  <BulkCheckbox header checked={bulk.allSelected} indeterminate={bulk.someSelected} onChange={bulk.toggleAll} />
+                </th>
                 <th className="px-5 py-3.5">Image</th>
                 <th className="px-5 py-3.5">Event</th>
                 <th className="px-5 py-3.5">Date &amp; Time</th>
@@ -166,7 +175,10 @@ export default function AdminEventsPage() {
             </thead>
             <tbody className="divide-y divide-ink/8">
               {events.map((ev) => (
-                <tr key={ev.id} className="hover:bg-ivory/40">
+                <tr key={ev.id} className={bulk.isSelected(ev.id) ? 'bg-saffron/5' : 'hover:bg-ivory/40'}>
+                  <td className="w-10 py-4 pl-5">
+                    <BulkCheckbox checked={bulk.isSelected(ev.id)} onChange={() => bulk.toggle(ev.id)} />
+                  </td>
                   <td className="px-5 py-4">
                     {ev.image ? (
                       <button
@@ -226,6 +238,7 @@ export default function AdminEventsPage() {
             </tbody>
           </table>
         </div>
+        </>
       )}
 
       <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={editing ? 'Edit Event' : 'Add Event'} maxWidth="max-w-2xl">
@@ -313,6 +326,8 @@ export default function AdminEventsPage() {
           </div>
         </form>
       </Modal>
+
+      {bulkDel.dialog}
 
       <ConfirmDialog
         open={!!deleteTarget}

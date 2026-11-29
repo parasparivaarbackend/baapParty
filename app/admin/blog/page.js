@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { Newspaper, Pencil, PlayCircle, Plus, Trash2 } from 'lucide-react';
 import { Modal, ConfirmDialog, PageHeader, Button, EmptyState, Field, inputClass, Badge } from '@/components/admin/ui';
 import MediaField from '@/components/admin/MediaField';
+import RichTextEditor from '@/components/admin/RichTextEditor';
+import { useBulkSelect, useBulkDelete, BulkBar, BulkCheckbox } from '@/components/admin/bulk';
 import LocationFields from '@/components/admin/LocationFields';
 import VideoLightbox from '@/components/VideoLightbox';
 import { getYouTubeThumbnail, isYouTubeUrl } from '@/lib/youtube';
@@ -13,6 +15,8 @@ const emptyForm = {
   title: '',
   excerpt: '',
   content: '',
+  keywords: '',
+  link: '',
   date: '',
   category: 'Latest News',
   state: '',
@@ -34,6 +38,7 @@ export default function AdminBlogPage() {
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
   const [previewItem, setPreviewItem] = useState(null);
+  const [editorKey, setEditorKey] = useState(0); // remounts the rich-text editor per opened post
 
   const load = () => {
     setLoading(true);
@@ -50,10 +55,14 @@ export default function AdminBlogPage() {
     load();
   }, []);
 
+  const bulk = useBulkSelect(posts);
+  const bulkDel = useBulkDelete({ basePath: '/api/blog', bulk, onDone: load, noun: 'post' });
+
   const openAdd = () => {
     setEditing(null);
     setForm(emptyForm);
     setErrors({});
+    setEditorKey((k) => k + 1);
     setModalOpen(true);
   };
 
@@ -63,6 +72,8 @@ export default function AdminBlogPage() {
       title: post.title || "",
       excerpt: post.excerpt || "",
       content: post.content || "",
+      keywords: post.keywords || '',
+      link: post.link || '',
       date: post.date || "",
       category: post.category || "Latest News",
       state: post.state || "",
@@ -73,14 +84,15 @@ export default function AdminBlogPage() {
       author: post.author || "",
     });
     setErrors({});
+    setEditorKey((k) => k + 1);
     setModalOpen(true);
   };
 
   const validate = () => {
     const e = {};
     if (!form.title.trim()) e.title = 'Title is required';
-    if (!form.excerpt.trim()) e.excerpt = 'A short excerpt is required';
-    if (!form.content.trim()) e.content = "A full Content is required";
+    if (!form.excerpt.trim()) e.excerpt = 'A description is required';
+    if (!form.content.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim()) e.content = 'The post content is required';
     if (!form.date) e.date = 'Date is required';
     if (form.mediaType === 'image') {
       if (!form.image.trim()) e.image = 'Image is required';
@@ -152,10 +164,15 @@ export default function AdminBlogPage() {
           description="Add your first news update or press release to publish it."
         />
       ) : (
+        <>
+        <BulkBar bulk={bulk} onDelete={bulkDel.ask} />
         <div className="overflow-x-auto rounded-2xl border border-ink/8 bg-white shadow-card">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-ink/8 bg-ivory/60 text-xs font-bold uppercase tracking-wide text-ink-soft">
               <tr>
+                <th className="w-10 py-3.5 pl-5">
+                  <BulkCheckbox header checked={bulk.allSelected} indeterminate={bulk.someSelected} onChange={bulk.toggleAll} />
+                </th>
                 <th className="px-5 py-3.5">Image</th>
                 <th className="px-5 py-3.5">Title</th>
                 <th className="px-5 py-3.5">Date</th>
@@ -166,7 +183,10 @@ export default function AdminBlogPage() {
             </thead>
             <tbody className="divide-y divide-ink/8">
               {posts.map((post) => (
-                <tr key={post.id} className="hover:bg-ivory/40">
+                <tr key={post.id} className={bulk.isSelected(post.id) ? 'bg-saffron/5' : 'hover:bg-ivory/40'}>
+                  <td className="w-10 py-4 pl-5">
+                    <BulkCheckbox checked={bulk.isSelected(post.id)} onChange={() => bulk.toggle(post.id)} />
+                  </td>
                   <td className="px-5 py-4">
                     {post.image ? (
                       <button
@@ -236,13 +256,14 @@ export default function AdminBlogPage() {
             </tbody>
           </table>
         </div>
+        </>
       )}
 
       <Modal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
         title={editing ? "Edit Post" : "Add Post"}
-        maxWidth="max-w-2xl"
+        maxWidth="max-w-3xl"
       >
         <form onSubmit={handleSave} className="space-y-5">
           <Field label="Title" error={errors.title}>
@@ -255,26 +276,41 @@ export default function AdminBlogPage() {
               placeholder="Why Our Employment Guarantee Is Different This Time"
             />
           </Field>
-          <Field label="Excerpt" error={errors.excerpt}>
+          <Field label="Description" error={errors.excerpt} hint="Short summary - shown on the blog card and used as the page description for Google.">
             <textarea
-              rows={2}
+              rows={3}
               className={inputClass(errors.excerpt)}
               value={form.excerpt}
               onChange={(e) =>
                 setForm((f) => ({ ...f, excerpt: e.target.value }))
               }
-              placeholder="A short one or two sentence summary shown on the card..."
+              placeholder="Bharatiya Avijit Aawaz Party in Punjab, its focus on youth empowerment, drug-free society..."
             />
           </Field>
-          <Field label="Full Content" error={errors.content}>
+          <Field label="Keywords" hint="Comma separated, for search engines (SEO).">
             <textarea
-              rows={4}
-              className={inputClass(errors.content)}
+              rows={2}
+              className={inputClass()}
+              value={form.keywords}
+              onChange={(e) => setForm((f) => ({ ...f, keywords: e.target.value }))}
+              placeholder="BAAP Party Punjab, drug free Punjab, youth empowerment Punjab"
+            />
+          </Field>
+          <Field label="Official website link" hint="Optional - shown as a button on the post.">
+            <input
+              className={inputClass()}
+              value={form.link}
+              onChange={(e) => setForm((f) => ({ ...f, link: e.target.value }))}
+              placeholder="https://bharatiyaavijitaawazparty.com/"
+            />
+          </Field>
+          <Field label="Content" hint="Use the toolbar for headings, bold, colours, lists and links. Pasting from Google Docs / Word keeps headings, bold and links.">
+            <RichTextEditor
+              key={editorKey}
               value={form.content}
-              onChange={(e) =>
-                setForm((f) => ({ ...f, content: e.target.value }))
-              }
-              placeholder="Full content shown on the Read More page..."
+              onChange={(content) => setForm((f) => ({ ...f, content }))}
+              error={errors.content}
+              placeholder="Write the full post here..."
             />
           </Field>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -363,6 +399,8 @@ export default function AdminBlogPage() {
             : ""
         }
       />
+
+      {bulkDel.dialog}
 
       <VideoLightbox
         open={!!previewItem}

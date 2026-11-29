@@ -69,7 +69,8 @@ export const nav = [
         href: "/blog",
         children: [
           { label: "Latest News", href: "/blog" },
-          {label: "Press Releases", href: "/blog#press",},
+          { label: "Press Releases", href: "/blog#press" },
+          { label: "e-News", href: "/enews" },
         ],
       },
       {

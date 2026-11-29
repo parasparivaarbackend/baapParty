@@ -15,6 +15,7 @@ const PUBLIC_GET_PREFIXES = [
   "/api/blog",
   "/api/gallery",
   "/api/chapters",
+  "/api/enews",
   "/api/upi-qr",
 ]; // upi-qr: public donate-page QR (UPI links only, rate-limited)
 
@@ -84,12 +85,14 @@ const ROLE_ACCESS = {
       "/admin/blog",
       "/admin/gallery",
       "/admin/chapters",
+      "/admin/enews",
     ],
     apis: [
       "/api/events",
       "/api/blog",
       "/api/gallery",
       "/api/chapters",
+      '/api/enews',
       "/api/upload",
     ],
     home: "/admin/events",

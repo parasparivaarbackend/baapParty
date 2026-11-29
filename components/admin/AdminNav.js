@@ -18,24 +18,26 @@ import {
   ExternalLink,
   Flame,
   BookOpen,
+  FileText,
   Menu,
   X,
   LogOut,
-} from 'lucide-react';
+} from "lucide-react";
 
 const NAV = [
-  { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true },
-  { href: '/admin/events', label: 'Events', icon: CalendarDays, content: true },
-  { href: '/admin/blog', label: 'Blog / Press', icon: Newspaper, content: true },
-  { href: '/admin/gallery', label: 'Gallery', icon: Images, content: true },
-  { href: '/admin/chapters', label: 'Chapters', icon: BookOpen, content: true },
-  { href: '/admin/volunteers', label: 'Volunteers', icon: Users },
-  { href: '/admin/users', label: 'Registered Users', icon: UserCircle2 },
-  { href: '/admin/messages', label: 'Messages', icon: MessageSquare },
-  { href: '/admin/grievances', label: 'Grievances', icon: LifeBuoy, officer: true },
-  { href: '/admin/teams', label: 'District Teams', icon: MapPin },
-  { href: '/admin/access', label: 'Team Access', icon: ShieldCheck },
-  { href: '/admin/contributions', label: 'Contributions', icon: HandCoins },
+  { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
+  { href: "/admin/events", label: "Events", icon: CalendarDays, content: true },
+  { href: "/admin/blog", label: "Blog / Press", icon: Newspaper, content: true, },
+  { href: "/admin/gallery", label: "Gallery", icon: Images, content: true },
+  { href: "/admin/enews", label: "eNews", icon: FileText, content: true },
+  { href: "/admin/chapters", label: "Chapters", icon: BookOpen, content: true },
+  { href: "/admin/volunteers", label: "Volunteers", icon: Users },
+  { href: "/admin/users", label: "Registered Users", icon: UserCircle2 },
+  { href: "/admin/messages", label: "Messages", icon: MessageSquare },
+  { href: "/admin/grievances", label: "Grievances", icon: LifeBuoy, officer: true, },
+  { href: "/admin/teams", label: "District Teams", icon: MapPin },
+  { href: "/admin/access", label: "Team Access", icon: ShieldCheck },
+  { href: "/admin/contributions", label: "Contributions", icon: HandCoins },
 ];
 
 const ROLE_LABELS = {

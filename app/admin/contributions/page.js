@@ -128,6 +128,7 @@ import {
   EmptyState,
   Badge,
 } from "@/components/admin/ui";
+import { useBulkSelect, useBulkDelete, BulkCheckbox, BulkBar } from "@/components/admin/bulk";
 
 const formatDateTime = (d) =>
   new Date(d).toLocaleString("en-IN", {
@@ -170,6 +171,9 @@ export default function AdminContributionsPage() {
   useEffect(() => {
     load();
   }, []);
+
+  const bulk = useBulkSelect(contributions);
+  const del = useBulkDelete({ basePath: "/api/contributions", bulk, onDone: load, noun: "contribution" });
 
   const handleDelete = async () => {
     if (!deleteTarget) return;
@@ -302,10 +306,15 @@ export default function AdminContributionsPage() {
           description="They'll show up here as soon as someone pledges through the Contribution form."
         />
       ) : (
+        <>
+        <BulkBar bulk={bulk} onDelete={del.ask} />
         <div className="overflow-x-auto rounded-2xl border border-ink/8 bg-white shadow-card">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-ink/8 bg-ivory/60 text-xs font-bold uppercase tracking-wide text-ink-soft">
               <tr>
+                <th className="w-10 px-5 py-3.5">
+                  <BulkCheckbox header checked={bulk.allSelected} indeterminate={bulk.someSelected} onChange={bulk.toggleAll} />
+                </th>
                 <th className="px-5 py-3.5">Name</th>
                 <th className="px-5 py-3.5">Amount</th>
                 <th className="px-5 py-3.5">Method</th>
@@ -318,7 +327,10 @@ export default function AdminContributionsPage() {
 
             <tbody className="divide-y divide-ink/8">
               {contributions.map((c) => (
-                <tr key={c.id} className="hover:bg-ivory/40">
+                <tr key={c.id} className={`hover:bg-ivory/40 ${bulk.isSelected(c.id) ? "bg-saffron/5" : ""}`}>
+                  <td className="w-10 px-5 py-4">
+                    <BulkCheckbox checked={bulk.isSelected(c.id)} onChange={() => bulk.toggle(c.id)} />
+                  </td>
                   <td className="px-5 py-4 font-semibold text-ink">{c.name}</td>
 
                   <td className="px-5 py-4 font-bold text-banyan">
@@ -384,6 +396,7 @@ export default function AdminContributionsPage() {
             </tbody>
           </table>
         </div>
+        </>
       )}
 
       {/* View Details Modal */}
@@ -574,6 +587,8 @@ export default function AdminContributionsPage() {
           </div>
         </div>
       )}
+
+      {del.dialog}
 
       <ConfirmDialog
         open={!!deleteTarget}

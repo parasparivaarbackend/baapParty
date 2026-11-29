@@ -5,11 +5,26 @@ import { ArrowLeft } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import CtaBanner from '@/components/CtaBanner';
 import { getBlogPost } from '@/lib/db/blog';
+import { sanitizeRichText, looksLikeHtml, stripHtml } from "@/lib/sanitizeHtml";
 import { getT } from '@/lib/i18n-server';
 import { getYouTubeEmbedUrl, isYouTubeUrl } from '@/lib/youtube';
 
 const formatDate = (d, locale) =>
   new Date(d).toLocaleDateString(locale, { day: '2-digit', month: 'long', year: 'numeric' });
+
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  const post = await getBlogPost(id);
+  if (!post) return { title: "Blog" };
+  const description = post.excerpt || stripHtml(post.content).slice(0, 160);
+  const keywords = (post.keywords || "").split(",").map((k) => k.trim()).filter(Boolean);
+  return {
+    title: post.title,
+    description,
+    ...(keywords.length ? { keywords } : {}),
+    openGraph: {title: post.title,description,type: "article",...(post.image ? { images: [post.image] } : {}),},
+  };
+}
 
 export default async function BlogDetailPage({ params }) {
   const { t, locale } = await getT();
@@ -19,7 +34,7 @@ export default async function BlogDetailPage({ params }) {
 
   return (
     <>
-      <PageHeader eyebrow={post.category} title={post.title} crumb={t("Blog")} />
+      <PageHeader eyebrow={post.category} title={post.title} crumb={t("Blog")}/>
 
       <section className="bg-paper py-16">
         <div className="mx-auto max-w-3xl px-6 lg:px-8">
@@ -57,10 +72,28 @@ export default async function BlogDetailPage({ params }) {
               </div>
             )}
           </div>
+          
+          {post.link && (
+            <a
+              href={post.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-saffron px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-saffron-dark"
+            >
+              <ExternalLink size={15} /> {t("Official website")}
+            </a>
+          )}
 
-          <article className="prose prose-neutral mt-8 max-w-none whitespace-pre-line text-base leading-relaxed text-ink-soft">
-            {post.content || post.excerpt}
-          </article>
+          {looksLikeHtml(post.content) ? (
+            <article
+              className="rich-content mt-8"
+              dangerouslySetInnerHTML={{__html: sanitizeRichText(post.content),
+              }}
+            />
+          ) : (
+            // older posts were saved as plain text
+            <article className="rich-content rich-content--plain mt-8">{post.content || post.excerpt}</article>
+          )}
         </div>
       </section>
 

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowDown, ArrowUp, BookOpen, ExternalLink, Pencil, Plus, Trash2 } from 'lucide-react';
 import { Modal, ConfirmDialog, PageHeader, Button, EmptyState, Field, inputClass, Badge } from '@/components/admin/ui';
+import { useBulkSelect, useBulkDelete, BulkBar, BulkCheckbox } from '@/components/admin/bulk';
 import ImageListField from '@/components/admin/ImageListField';
 import { blocksToText, textToBlocks } from '@/lib/chapterUtils';
 
@@ -47,6 +48,9 @@ export default function AdminChaptersPage() {
       .finally(() => setLoading(false));
   };
   useEffect(load, []);
+
+  const bulk = useBulkSelect(items);
+  const bulkDel = useBulkDelete({ basePath: '/api/chapters', bulk, onDone: load, noun: 'chapter' });
 
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
@@ -192,10 +196,15 @@ export default function AdminChaptersPage() {
       ) : items.length === 0 ? (
         <EmptyState icon={BookOpen} title="No chapters yet" description="Add your first chapter to publish it on the Manifesto page." />
       ) : (
+        <>
+        <BulkBar bulk={bulk} onDelete={bulkDel.ask} />
         <div className="overflow-x-auto rounded-2xl border border-ink/8 bg-white shadow-card">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-ink/8 bg-ivory/60 text-xs font-bold uppercase tracking-wide text-ink-soft">
               <tr>
+                <th className="w-10 py-3.5 pl-5">
+                  <BulkCheckbox header checked={bulk.allSelected} indeterminate={bulk.someSelected} onChange={bulk.toggleAll} />
+                </th>
                 <th className="px-5 py-3.5">#</th>
                 <th className="px-5 py-3.5">Image</th>
                 <th className="px-5 py-3.5">Title</th>
@@ -206,7 +215,10 @@ export default function AdminChaptersPage() {
             </thead>
             <tbody className="divide-y divide-ink/8">
               {items.map((c, i) => (
-                <tr key={c.id} className="hover:bg-ivory/40">
+                <tr key={c.id} className={bulk.isSelected(c.id) ? 'bg-saffron/5' : 'hover:bg-ivory/40'}>
+                  <td className="w-10 py-4 pl-5">
+                    <BulkCheckbox checked={bulk.isSelected(c.id)} onChange={() => bulk.toggle(c.id)} />
+                  </td>
                   <td className="px-5 py-4 font-bold text-ink-soft">{c.number}</td>
                   <td className="px-5 py-4">
                     {c.images?.[0] || c.image ? (
@@ -249,6 +261,7 @@ export default function AdminChaptersPage() {
             </tbody>
           </table>
         </div>
+        </>
       )}
 
       <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={editing ? 'Edit Chapter' : 'Add Chapter'} maxWidth="max-w-3xl">
@@ -340,6 +353,8 @@ export default function AdminChaptersPage() {
           </div>
         </form>
       </Modal>
+
+      {bulkDel.dialog}
 
       <ConfirmDialog
         open={!!deleteTarget}

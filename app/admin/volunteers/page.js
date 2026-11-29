@@ -155,6 +155,7 @@ import {
   EmptyState,
   Badge,
 } from "@/components/admin/ui";
+import { useBulkSelect, useBulkDelete, BulkCheckbox, BulkBar } from "@/components/admin/bulk";
 
 const formatDateTime = (d) =>
   new Date(d).toLocaleString("en-IN", {
@@ -186,6 +187,9 @@ export default function AdminVolunteersPage() {
   useEffect(() => {
     load();
   }, []);
+
+  const bulk = useBulkSelect(volunteers);
+  const del = useBulkDelete({ basePath: "/api/volunteers", bulk, onDone: load, noun: "submission" });
 
   const handleDelete = async () => {
     if (!deleteTarget) return;
@@ -272,10 +276,15 @@ export default function AdminVolunteersPage() {
           description="They'll show up here as soon as someone fills the Volunteer Form on the site."
         />
       ) : (
+        <>
+        <BulkBar bulk={bulk} onDelete={del.ask} />
         <div className="overflow-x-auto rounded-2xl border border-ink/8 bg-white shadow-card">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-ink/8 bg-ivory/60 text-xs font-bold uppercase tracking-wide text-ink-soft">
               <tr>
+                <th className="w-10 px-5 py-3.5">
+                  <BulkCheckbox header checked={bulk.allSelected} indeterminate={bulk.someSelected} onChange={bulk.toggleAll} />
+                </th>
                 <th className="px-5 py-3.5">Name</th>
                 <th className="px-5 py-3.5">Phone</th>
                 <th className="px-5 py-3.5">Constituency</th>
@@ -285,7 +294,10 @@ export default function AdminVolunteersPage() {
             </thead>
             <tbody className="divide-y divide-ink/8">
               {volunteers.map((v) => (
-                <tr key={v.id} className="hover:bg-ivory/40">
+                <tr key={v.id} className={`hover:bg-ivory/40 ${bulk.isSelected(v.id) ? "bg-saffron/5" : ""}`}>
+                  <td className="w-10 px-5 py-4">
+                    <BulkCheckbox checked={bulk.isSelected(v.id)} onChange={() => bulk.toggle(v.id)} />
+                  </td>
                   <td className="px-5 py-4 font-semibold text-ink">{v.name}</td>
                   <td className="px-5 py-4 text-ink-soft">{v.phone}</td>
                   <td className="px-5 py-4 text-ink-soft">{v.constituency}</td>
@@ -313,6 +325,7 @@ export default function AdminVolunteersPage() {
             </tbody>
           </table>
         </div>
+        </>
       )}
 
       <Modal
@@ -379,6 +392,8 @@ export default function AdminVolunteersPage() {
           </div>
         )}
       </Modal>
+
+      {del.dialog}
 
       <ConfirmDialog
         open={!!deleteTarget}
