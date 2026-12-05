@@ -22,8 +22,20 @@ export default async function ENewsDetailPage({ params }) {
   if (!item) return notFound();
 
   const clippings = item.clippings?.length ? item.clippings : item.image ? [item.image] : [];
+
+  // 👇 plain src array for the gallery lightbox
+  const gallerySrcs = clippings
+    .map((c) => (typeof c === 'string' ? c : c?.src))
+    .filter(Boolean);
+
   const meta = [
-    item.date ? new Date(item.date).toLocaleDateString(locale, { day: '2-digit', month: 'long', year: 'numeric' }) : '',
+    item.date
+      ? new Date(item.date).toLocaleDateString(locale, {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric',
+      })
+      : '',
     item.source,
   ].filter(Boolean);
 
@@ -53,7 +65,7 @@ export default async function ENewsDetailPage({ params }) {
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {clippings.map((src, i) => (
               <div
-                key={`${src}-${i}`}
+                key={`${typeof src === 'string' ? src : src?.src}-${i}`}
                 className="overflow-hidden rounded-2xl bg-white shadow-card"
               >
                 {/* Tap the image or the zoom icon for the full-size view */}
@@ -64,6 +76,8 @@ export default async function ENewsDetailPage({ params }) {
                     fill
                     sizes="(max-width: 640px) 100vw, 50vw"
                     className="object-contain"
+                    gallery={gallerySrcs}   // 👈 saari clippings
+                    index={i}               // 👈 current position
                   />
                 </div>
               </div>
