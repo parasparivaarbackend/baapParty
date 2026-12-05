@@ -9,6 +9,7 @@ import wings from './wings';
 import dashboard from './dashboard';
 import content from './content';
 import chapters from './chapters';
+import enews from "./enews";
 
-const hi = { ...common, ...home, ...about, ...manifesto, ...documents, ...forms, ...wings, ...dashboard, ...content, ...chapters };
+const hi = {...common, ...home, ...about, ...manifesto, ...documents, ...forms, ...wings, ...dashboard, ...content, ...chapters, ...enews, };
 export default hi;

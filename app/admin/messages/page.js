@@ -169,6 +169,7 @@ import {
   Badge,
   Button,
 } from "@/components/admin/ui";
+import { useBulkSelect, useBulkDelete, BulkCheckbox, BulkBar } from "@/components/admin/bulk";
 
 const formatDateTime = (d) =>
   new Date(d).toLocaleString("en-IN", {
@@ -304,6 +305,9 @@ export default function AdminMessagesPage() {
   const unreadByType = (t) => messages.filter((m) => !m.read && typeOf(m) === t).length;
   const visible = typeFilter === "All" ? messages : messages.filter((m) => typeOf(m) === typeFilter);
 
+  const bulk = useBulkSelect(visible);
+  const del = useBulkDelete({ basePath: "/api/messages", bulk, onDone: load, noun: "message" });
+
   return (
     <>
       <PageHeader
@@ -376,12 +380,24 @@ export default function AdminMessagesPage() {
           description="Nothing in this category right now."
         />
       ) : (
+        <>
+        <BulkBar bulk={bulk} onDelete={del.ask} />
         <div className="divide-y divide-ink/8 overflow-hidden rounded-2xl border border-ink/8 bg-white shadow-card">
+          <label className="flex items-center gap-3 bg-ivory/60 px-5 py-2.5 text-xs font-bold uppercase tracking-wide text-ink-soft">
+            <BulkCheckbox header checked={bulk.allSelected} indeterminate={bulk.someSelected} onChange={bulk.toggleAll} />
+            Select all
+          </label>
           {visible.map((m) => (
-            <button
+            <div
               key={m.id}
+              className={`flex items-start transition-colors hover:bg-ivory/40 ${bulk.isSelected(m.id) ? "bg-saffron/10" : !m.read ? "bg-saffron/5" : ""}`}
+            >
+              <div className="py-5 pl-5">
+                <BulkCheckbox checked={bulk.isSelected(m.id)} onChange={() => bulk.toggle(m.id)} />
+              </div>
+            <button
               onClick={() => openMessage(m)}
-              className={`flex w-full items-start gap-4 px-5 py-4 text-left transition-colors hover:bg-ivory/40 ${!m.read ? "bg-saffron/5" : ""}`}
+              className="flex min-w-0 flex-1 items-start gap-4 px-5 py-4 text-left"
             >
               <span
                 className={`mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full ${!m.read ? "bg-saffron/15 text-saffron-dark" : "bg-ink/5 text-ink-soft"}`}
@@ -409,8 +425,10 @@ export default function AdminMessagesPage() {
                 </span>
               </span>
             </button>
+            </div>
           ))}
         </div>
+        </>
       )}
 
       <Modal
@@ -452,6 +470,8 @@ export default function AdminMessagesPage() {
           </div>
         )}
       </Modal>
+
+      {del.dialog}
 
       <ConfirmDialog
         open={!!deleteTarget}

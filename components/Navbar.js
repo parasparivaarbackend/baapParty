@@ -270,7 +270,7 @@ export default function Navbar() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
                         transition={{ duration: 0.18, ease: "easeOut" }}
-                        className="grid w-[600px] grid-cols-3 gap-2 overflow-hidden rounded-2xl border border-ink/5 bg-white p-4 shadow-card"
+                        className={`grid gap-2 overflow-hidden ${item.children.length > 3 ? "w-[780px] grid-cols-4" : "w-[600px] grid-cols-3"} rounded-2xl border border-ink/5 bg-white p-4 shadow-card`}
                       >
                         {item.children.map((group) => (
                           <div key={t(group.label)} className="min-w-0">

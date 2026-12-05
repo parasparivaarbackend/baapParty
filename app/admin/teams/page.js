@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Pencil, Plus, Trash2, Users } from 'lucide-react';
 import { Modal, ConfirmDialog, PageHeader, EmptyState, Badge, Button, Field, inputClass } from '@/components/admin/ui';
+import { useBulkSelect, useBulkDelete, BulkCheckbox, BulkBar } from '@/components/admin/bulk';
 import { INDIAN_STATES } from '@/lib/locations';
 import { namesOf } from '@/lib/personName';
 import { districtsOf, areasOf } from '@/data/locationTree';
@@ -31,6 +32,9 @@ export default function AdminTeamsPage() {
     const s = q.trim().toLowerCase();
     return items.filter((m) => (!wing || m.wing === wing) && (!s || `${m.name} ${m.city || ''} ${m.district} ${m.state} ${m.designation}`.toLowerCase().includes(s)));
   }, [items, wing, q]);
+
+  const bulk = useBulkSelect(rows);
+  const bulkDel = useBulkDelete({ basePath: '/api/teams', bulk, onDone: load, noun: 'member' });
 
   const districtList = editing ? districtsOf(editing.state) : [];
   const areaList = editing ? areasOf(editing.state, editing.district) : [];
@@ -90,14 +94,17 @@ export default function AdminTeamsPage() {
       {loading ? <p className="text-sm text-ink-soft">Loading…</p> : rows.length === 0 ? (
         <EmptyState icon={Users} title="No team members yet" description="Add district presidents, conveners and coordinators; they appear on /youth/teams and /women/teams." />
       ) : (
+        <>
+        <BulkBar bulk={bulk} onDelete={bulkDel.ask} />
         <div className="overflow-x-auto rounded-2xl bg-white shadow-card">
           <table className="w-full min-w-[720px] text-left text-sm">
             <thead className="border-b border-ink/8 text-xs uppercase tracking-wide text-ink-soft">
-              <tr><th className="px-4 py-3">Name</th><th className="px-4 py-3">Designation</th><th className="px-4 py-3">Wing</th><th className="px-4 py-3">State / District / City</th><th className="px-4 py-3">Status</th><th className="px-4 py-3" /></tr>
+              <tr><th className="w-10 px-4 py-3"><BulkCheckbox header checked={bulk.allSelected} indeterminate={bulk.someSelected} onChange={bulk.toggleAll} /></th><th className="px-4 py-3">Name</th><th className="px-4 py-3">Designation</th><th className="px-4 py-3">Wing</th><th className="px-4 py-3">State / District / City</th><th className="px-4 py-3">Status</th><th className="px-4 py-3" /></tr>
             </thead>
             <tbody>
               {rows.map((m) => (
-                <tr key={m.id} className="border-b border-ink/5">
+                <tr key={m.id} className={`border-b border-ink/5 ${bulk.isSelected(m.id) ? 'bg-saffron/5' : ''}`}>
+                  <td className="w-10 px-4 py-3"><BulkCheckbox checked={bulk.isSelected(m.id)} onChange={() => bulk.toggle(m.id)} /></td>
                   <td className="px-4 py-3 font-semibold text-ink">
                     <span className="flex items-center gap-3">
                       {m.photo ? (
@@ -124,6 +131,7 @@ export default function AdminTeamsPage() {
             </tbody>
           </table>
         </div>
+        </>
       )}
 
       <Modal open={!!editing} onClose={() => setEditing(null)} title={editing?.id ? 'Edit member' : 'Add member'}>
@@ -201,6 +209,7 @@ export default function AdminTeamsPage() {
         )}
       </Modal>
 
+      {bulkDel.dialog}
       <ConfirmDialog open={!!del} onClose={() => setDel(null)} onConfirm={remove} title="Remove this member?" description={del ? `${del.name} will be removed from the team list.` : ''} />
     </>
   );

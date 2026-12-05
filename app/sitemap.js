@@ -32,11 +32,12 @@ export default function sitemap() {
     { url: `${baseUrl}/events`, lastModified: lastMod, priority: 0.8 },
     { url: `${baseUrl}/gallery`, lastModified: lastMod, priority: 0.8 },
     { url: `${baseUrl}/blog`, lastModified: lastMod, priority: 0.8 },
+    { url: `${baseUrl}/enews`, lastModified: lastMod, priority: 0.8 },
     { url: `${baseUrl}/report-problem`, lastModified: lastMod, priority: 0.8 },
     { url: `${baseUrl}/about`, lastModified: lastMod, priority: 0.8 },
     { url: `${baseUrl}/youth`, lastModified: lastMod, priority: 0.8 },
     { url: `${baseUrl}/contact`, lastModified: lastMod, priority: 0.8 },
-    { url: `${baseUrl}/resolution-tracker`, lastModified: lastMod, priority: 0.8 },
+    { url: `${baseUrl}/resolution-tracker`, lastModified: lastMod, priority: 0.8, },
     { url: `${baseUrl}/documents`, lastModified: lastMod, priority: 0.8 },
 
     // मैनिफेस्टो सब-पेज
@@ -48,16 +49,16 @@ export default function sitemap() {
 
     // अन्य पेज
     { url: `${baseUrl}/track`, lastModified: lastMod, priority: 0.64 },
-    { url: `${baseUrl}/report-problem?wing=youth`, lastModified: lastMod, priority: 0.64 },
-    { url: `${baseUrl}/youth/education`, lastModified: lastMod, priority: 0.64 },
-    { url: `${baseUrl}/youth/jobs-skills`, lastModified: lastMod, priority: 0.64 },
-    { url: `${baseUrl}/youth/entrepreneurship`, lastModified: lastMod, priority: 0.64 },
+    { url: `${baseUrl}/report-problem?wing=youth`, lastModified: lastMod, priority: 0.64, },
+    { url: `${baseUrl}/youth/education`, lastModified: lastMod, priority: 0.64, },
+    { url: `${baseUrl}/youth/jobs-skills`, lastModified: lastMod, priority: 0.64, },
+    { url: `${baseUrl}/youth/entrepreneurship`, lastModified: lastMod, priority: 0.64, },
     { url: `${baseUrl}/youth/sports`, lastModified: lastMod, priority: 0.64 },
     { url: `${baseUrl}/youth/policy`, lastModified: lastMod, priority: 0.64 },
     { url: `${baseUrl}/youth/teams`, lastModified: lastMod, priority: 0.64 },
 
     // PDF फाइलें
-    { url: `${baseUrl}/Party%20Savidhan.pdf`, lastModified: pdfDate, priority: 0.64 },
-    { url: `${baseUrl}/18%20Points.pdf`, lastModified: pdfDate, priority: 0.64 },
+    { url: `${baseUrl}/Party%20Savidhan.pdf`, lastModified: pdfDate, priority: 0.64, },
+    { url: `${baseUrl}/18%20Points.pdf`, lastModified: pdfDate, priority: 0.64, },
   ];
 }

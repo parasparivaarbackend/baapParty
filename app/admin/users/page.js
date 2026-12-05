@@ -5,6 +5,7 @@ import { UserCircle2, Trash2, Download } from 'lucide-react';
 import * as XLSX from 'xlsx';
 import { namesOf } from '@/lib/personName';
 import { ConfirmDialog, PageHeader, EmptyState, Button } from '@/components/admin/ui';
+import { useBulkSelect, useBulkDelete, BulkCheckbox, BulkBar } from '@/components/admin/bulk';
 
 const formatDateTime = (d) =>
   new Date(d).toLocaleString('en-IN', {
@@ -35,6 +36,9 @@ export default function AdminUsersPage() {
   useEffect(() => {
     load();
   }, []);
+
+  const bulk = useBulkSelect(users);
+  const del = useBulkDelete({ basePath: '/api/users', bulk, onDone: load, noun: 'user' });
 
   const handleDelete = async () => {
     if (!deleteTarget) return;
@@ -85,10 +89,15 @@ export default function AdminUsersPage() {
           description="They'll show up here as soon as a visitor creates an account on the site."
         />
       ) : (
+        <>
+        <BulkBar bulk={bulk} onDelete={del.ask} />
         <div className="overflow-x-auto rounded-2xl border border-ink/8 bg-white shadow-card">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-ink/8 bg-ivory/60 text-xs font-bold uppercase tracking-wide text-ink-soft">
               <tr>
+                <th className="w-10 px-5 py-3.5">
+                  <BulkCheckbox header checked={bulk.allSelected} indeterminate={bulk.someSelected} onChange={bulk.toggleAll} />
+                </th>
                 <th className="px-5 py-3.5">Name</th>
                 <th className="px-5 py-3.5">Email</th>
                 <th className="px-5 py-3.5">Phone</th>
@@ -98,7 +107,10 @@ export default function AdminUsersPage() {
             </thead>
             <tbody className="divide-y divide-ink/8">
               {users.map((u) => (
-                <tr key={u.id} className="hover:bg-ivory/40">
+                <tr key={u.id} className={`hover:bg-ivory/40 ${bulk.isSelected(u.id) ? 'bg-saffron/5' : ''}`}>
+                  <td className="w-10 px-5 py-4">
+                    <BulkCheckbox checked={bulk.isSelected(u.id)} onChange={() => bulk.toggle(u.id)} />
+                  </td>
                   <td className="px-5 py-4 font-semibold text-ink">{u.name}</td>
                   <td className="px-5 py-4 text-ink-soft">{u.email}</td>
                   <td className="px-5 py-4 text-ink-soft">{u.phone || '—'}</td>
@@ -120,7 +132,10 @@ export default function AdminUsersPage() {
             </tbody>
           </table>
         </div>
+        </>
       )}
+
+      {del.dialog}
 
       <ConfirmDialog
         open={!!deleteTarget}
