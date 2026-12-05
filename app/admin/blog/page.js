@@ -99,7 +99,7 @@ export default function AdminBlogPage() {
     } else if (!form.videoUrl.trim()) {
       e.videoUrl = 'A video link or file is required';
     }
-    if (!form.author.trim()) e.author = 'Author is required';
+    // if (!form.author.trim()) e.author = 'Author is required';
     return e;
   };
 
@@ -165,97 +165,122 @@ export default function AdminBlogPage() {
         />
       ) : (
         <>
-        <BulkBar bulk={bulk} onDelete={bulkDel.ask} />
-        <div className="overflow-x-auto rounded-2xl border border-ink/8 bg-white shadow-card">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-ink/8 bg-ivory/60 text-xs font-bold uppercase tracking-wide text-ink-soft">
-              <tr>
-                <th className="w-10 py-3.5 pl-5">
-                  <BulkCheckbox header checked={bulk.allSelected} indeterminate={bulk.someSelected} onChange={bulk.toggleAll} />
-                </th>
-                <th className="px-5 py-3.5">Image</th>
-                <th className="px-5 py-3.5">Title</th>
-                <th className="px-5 py-3.5">Date</th>
-                <th className="px-5 py-3.5">Category</th>
-                <th className="px-5 py-3.5">Author</th>
-                <th className="px-5 py-3.5 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-ink/8">
-              {posts.map((post) => (
-                <tr key={post.id} className={bulk.isSelected(post.id) ? 'bg-saffron/5' : 'hover:bg-ivory/40'}>
-                  <td className="w-10 py-4 pl-5">
-                    <BulkCheckbox checked={bulk.isSelected(post.id)} onChange={() => bulk.toggle(post.id)} />
-                  </td>
-                  <td className="px-5 py-4">
-                    {post.image ? (
-                      <button
-                        type="button"
-                        onClick={() => post.mediaType === 'video' && post.videoUrl && setPreviewItem(post)}
-                        className={`relative block h-12 w-16 overflow-hidden rounded-lg border border-ink/8 ${
-                          post.mediaType === 'video' && post.videoUrl ? 'cursor-pointer' : 'cursor-default'
-                        }`}
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={post.image} alt={post.title} className="h-full w-full object-cover" />
-                        {post.mediaType === 'video' && (
-                          <span className="absolute inset-0 flex items-center justify-center bg-ink/25">
-                            <PlayCircle size={16} className="text-white" />
-                          </span>
-                        )}
-                      </button>
-                    ) : (
-                      <span className="flex h-12 w-16 items-center justify-center rounded-lg border border-dashed border-ink/15 text-[10px] text-ink-soft/60">
-                        No image
-                      </span>
-                    )}
-                  </td>
-                  <td className="max-w-xs px-5 py-4 font-semibold text-ink">
-                    {post.title}
-                  </td>
-                  <td className="whitespace-nowrap px-5 py-4 text-ink-soft">
-                    {post.date}
-                  </td>
-                  <td className="px-5 py-4">
-                    <Badge
-                      tone={
-                        post.category === "Press Releases"
-                          ? "banyan"
-                          : "saffron"
-                      }
-                    >
-                      {post.category}
-                    </Badge>
-                  </td>
-                  <td className="px-5 py-4 text-ink-soft">
-                    {post.author}
-                    {(post.state || post.city) && (
-                      <span className="mt-1 block text-[11px] text-ink-soft/70">
-                        {[post.city, post.state].filter(Boolean).join(', ')}
-                      </span>
-                    )}
-                  </td>
-                  <td className="px-5 py-4">
-                    <div className="flex justify-end gap-2">
-                      <button
-                        onClick={() => openEdit(post)}
-                        className="rounded-lg p-2 text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink"
-                      >
-                        <Pencil size={16} />
-                      </button>
-                      <button
-                        onClick={() => setDeleteTarget(post)}
-                        className="rounded-lg p-2 text-ink-soft transition-colors hover:bg-saffron/10 hover:text-saffron-dark"
-                      >
-                        <Trash2 size={16} />
-                      </button>
-                    </div>
-                  </td>
+          <BulkBar bulk={bulk} onDelete={bulkDel.ask} />
+          <div className="overflow-x-auto rounded-2xl border border-ink/8 bg-white shadow-card">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-ink/8 bg-ivory/60 text-xs font-bold uppercase tracking-wide text-ink-soft">
+                <tr>
+                  <th className="w-10 py-3.5 pl-5">
+                    <BulkCheckbox
+                      header
+                      checked={bulk.allSelected}
+                      indeterminate={bulk.someSelected}
+                      onChange={bulk.toggleAll}
+                    />
+                  </th>
+                  <th className="px-5 py-3.5">Image</th>
+                  <th className="px-5 py-3.5">Title</th>
+                  <th className="px-5 py-3.5">Date</th>
+                  <th className="px-5 py-3.5">Category</th>
+                  <th className="px-5 py-3.5">Author</th>
+                  <th className="px-5 py-3.5 text-right">Actions</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-ink/8">
+                {posts.map((post) => (
+                  <tr
+                    key={post.id}
+                    className={
+                      bulk.isSelected(post.id)
+                        ? "bg-saffron/5"
+                        : "hover:bg-ivory/40"
+                    }
+                  >
+                    <td className="w-10 py-4 pl-5">
+                      <BulkCheckbox
+                        checked={bulk.isSelected(post.id)}
+                        onChange={() => bulk.toggle(post.id)}
+                      />
+                    </td>
+                    <td className="px-5 py-4">
+                      {post.image ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            post.mediaType === "video" &&
+                            post.videoUrl &&
+                            setPreviewItem(post)
+                          }
+                          className={`relative block h-12 w-16 overflow-hidden rounded-lg border border-ink/8 ${
+                            post.mediaType === "video" && post.videoUrl
+                              ? "cursor-pointer"
+                              : "cursor-default"
+                          }`}
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={post.image}
+                            alt={post.title}
+                            className="h-full w-full object-cover"
+                          />
+                          {post.mediaType === "video" && (
+                            <span className="absolute inset-0 flex items-center justify-center bg-ink/25">
+                              <PlayCircle size={16} className="text-white" />
+                            </span>
+                          )}
+                        </button>
+                      ) : (
+                        <span className="flex h-12 w-16 items-center justify-center rounded-lg border border-dashed border-ink/15 text-[10px] text-ink-soft/60">
+                          No image
+                        </span>
+                      )}
+                    </td>
+                    <td className="max-w-xs px-5 py-4 font-semibold text-ink">
+                      {post.title}
+                    </td>
+                    <td className="whitespace-nowrap px-5 py-4 text-ink-soft">
+                      {post.date}
+                    </td>
+                    <td className="px-5 py-4">
+                      <Badge
+                        tone={
+                          post.category === "Press Releases"
+                            ? "banyan"
+                            : "saffron"
+                        }
+                      >
+                        {post.category}
+                      </Badge>
+                    </td>
+                    <td className="px-5 py-4 text-ink-soft">
+                      {post.author}
+                      {(post.state || post.city) && (
+                        <span className="mt-1 block text-[11px] text-ink-soft/70">
+                          {[post.city, post.state].filter(Boolean).join(", ")}
+                        </span>
+                      )}
+                    </td>
+                    <td className="px-5 py-4">
+                      <div className="flex justify-end gap-2">
+                        <button
+                          onClick={() => openEdit(post)}
+                          className="rounded-lg p-2 text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink"
+                        >
+                          <Pencil size={16} />
+                        </button>
+                        <button
+                          onClick={() => setDeleteTarget(post)}
+                          className="rounded-lg p-2 text-ink-soft transition-colors hover:bg-saffron/10 hover:text-saffron-dark"
+                        >
+                          <Trash2 size={16} />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </>
       )}
 
@@ -276,7 +301,11 @@ export default function AdminBlogPage() {
               placeholder="Why Our Employment Guarantee Is Different This Time"
             />
           </Field>
-          <Field label="Description" error={errors.excerpt} hint="Short summary - shown on the blog card and used as the page description for Google.">
+          <Field
+            label="Description"
+            error={errors.excerpt}
+            hint="Short summary - shown on the blog card and used as the page description for Google."
+          >
             <textarea
               rows={3}
               className={inputClass(errors.excerpt)}
@@ -287,16 +316,24 @@ export default function AdminBlogPage() {
               placeholder="Bharatiya Avijit Aawaz Party in Punjab, its focus on youth empowerment, drug-free society..."
             />
           </Field>
-          <Field label="Keywords" hint="Comma separated, for search engines (SEO).">
+          <Field
+            label="Keywords"
+            hint="Comma separated, for search engines (SEO)."
+          >
             <textarea
               rows={2}
               className={inputClass()}
               value={form.keywords}
-              onChange={(e) => setForm((f) => ({ ...f, keywords: e.target.value }))}
+              onChange={(e) =>
+                setForm((f) => ({ ...f, keywords: e.target.value }))
+              }
               placeholder="BAAP Party Punjab, drug free Punjab, youth empowerment Punjab"
             />
           </Field>
-          <Field label="Official website link" hint="Optional - shown as a button on the post.">
+          <Field
+            label="Official website link"
+            hint="Optional - shown as a button on the post."
+          >
             <input
               className={inputClass()}
               value={form.link}
@@ -304,7 +341,10 @@ export default function AdminBlogPage() {
               placeholder="https://bharatiyaavijitaawazparty.com/"
             />
           </Field>
-          <Field label="Content" hint="Use the toolbar for headings, bold, colours, lists and links. Pasting from Google Docs / Word keeps headings, bold and links.">
+          <Field
+            label="Content"
+            hint="Use the toolbar for headings, bold, colours, lists and links. Pasting from Google Docs / Word keeps headings, bold and links."
+          >
             <RichTextEditor
               key={editorKey}
               value={form.content}
@@ -341,7 +381,7 @@ export default function AdminBlogPage() {
             </Field>
           </div>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <Field label="Author" error={errors.author}>
+            <Field label="Author (Optional)">
               <input
                 className={inputClass(errors.author)}
                 value={form.author}
@@ -355,15 +395,21 @@ export default function AdminBlogPage() {
           <LocationFields
             state={form.state}
             city={form.city}
-            onChange={({ state, city }) => setForm((f) => ({ ...f, state, city }))}
+            onChange={({ state, city }) =>
+              setForm((f) => ({ ...f, state, city }))
+            }
           />
           <MediaField
             mediaType={form.mediaType}
-            onMediaTypeChange={(mediaType) => setForm((f) => ({ ...f, mediaType }))}
+            onMediaTypeChange={(mediaType) =>
+              setForm((f) => ({ ...f, mediaType }))
+            }
             image={form.image}
             onImageChange={(image) => setForm((f) => ({ ...f, image }))}
             videoUrl={form.videoUrl}
-            onVideoUrlChange={(videoUrl) => setForm((f) => ({ ...f, videoUrl }))}
+            onVideoUrlChange={(videoUrl) =>
+              setForm((f) => ({ ...f, videoUrl }))
+            }
             folder="blog"
             errors={errors}
           />

@@ -1,7 +1,7 @@
 import ZoomableImage from '@/components/ZoomableImage';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ExternalLink } from "lucide-react";
 import PageHeader from '@/components/PageHeader';
 import CtaBanner from '@/components/CtaBanner';
 import { getBlogPost } from '@/lib/db/blog';
@@ -27,8 +27,9 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function BlogDetailPage({ params }) {
+  const { id } = await params;
   const { t, locale } = await getT();
-  const post = await getBlogPost(params.id);
+  const post = await getBlogPost(id);
   if (!post) return notFound();
   const isVideo = post.mediaType === 'video' && post.videoUrl;
 
