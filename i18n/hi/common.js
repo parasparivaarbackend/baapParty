@@ -29,7 +29,7 @@ const hi = {
   "Close navigation menu": "नेविगेशन मेनू बंद करें",
   "Open navigation menu": "नेविगेशन मेनू खोलें",
   "Reach us:": "संपर्क:",
-  "Bhartiya Avijeet Aawaz Party welcomes you": "भारतीय अविजित आवाज़ पार्टी आपका स्वागत करती है",
+  "Bharatiya Avijeet Aawaz Party welcomes you": "भारतीय अविजित आवाज़ पार्टी आपका स्वागत करती है",
   "Become a member of BAAP and join the movement for a united, compassionate Bharat": "B.A.A.P. के सदस्य बनें और एकजुट, करुणामय भारत के आंदोलन से जुड़ें",
   "The People's Voice | The People's Right | Accountability to the People.": "जनता की आवाज़ | जनता का अधिकार | जनता के प्रति जवाबदेही।",
   "Navigate": "नेविगेट करें",

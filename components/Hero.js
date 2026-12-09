@@ -27,14 +27,6 @@ export default function Hero() {
             {t("The People's Voice · The People's Right")}
           </span>
 
-          {/* <h1 className="mt-6 font-display text-[2.2rem] font-extrabold leading-[1.1] text-ink sm:text-5xl lg:text-[3.3rem]">
-            {t("Main neta nahi,")} <span className="text-banyan">{t("Netritva")}</span>
-            <br />
-            <span className="text-saffron">{t("Tayyar karna")}</span>
-            <br />
-            <span className="text-saffron">{t("Chahta hoon.")}</span>
-          </h1> */}
-
           <h1 className="mt-6 font-display text-[2.2rem] font-extrabold leading-[1.1] text-ink sm:text-5xl lg:text-[3.3rem]">
             {t("I do not want to be a ")}{" "}
             <span className="text-banyan">{t("leader;")}</span>
@@ -51,9 +43,9 @@ export default function Hero() {
           </p> */}
 
           <div className="mt-6 max-w-xl leading-relaxed">
-            <h1 className="inline text-m font-bold text-ink">
+            <h2 className="inline text-m font-bold text-ink">
               Bharatiya Avijit Aawaz Party (BAAP Party){" "}
-            </h1>
+            </h2>
             <span className="text-xl font-medium text-ink-soft sm:text-lg">
               {t(
                 "is an Indian political party committed to empowering citizens and creating future leaders. Explore the BAAP Party vision, leadership, and membership opportunities. Join BAAP Party India to support public welfare, equality, youth empowerment, and national development."
