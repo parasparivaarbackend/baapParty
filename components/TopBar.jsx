@@ -5,7 +5,7 @@ import { useLang } from "@/context/LanguageContext";
 import { Mail, Phone, Youtube, Facebook, Instagram, X, XIcon } from "lucide-react";
 import { PARTY } from "@/data/party";
 const notices = [
-  "Bharatiya Avijeet Aawaz Party welcomes you",
+  "Bharatiya Avijit Aawaz Party welcomes you",
   "Become a member of BAAP and join the movement for a united, compassionate Bharat",
 ];
 export default function TopBar() {

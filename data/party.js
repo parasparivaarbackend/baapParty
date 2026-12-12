@@ -12,7 +12,7 @@ export const PARTY = {
   mapEmbedSrc:
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3499.858566958761!2d77.1497625!3d28.693877100000005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d02331836f011%3A0x20578a08551c0b8b!2sParas%20Parivaar!5e0!3m2!1sen!2sin!4v1786175742685!5m2!1sen!2sin",
   aboutParty: [
-    "Bharatiya Akhand Avijeet Party carries forward the community work of Paras Parivaar, founded in 2008 to serve society and Sanatan Dharma. What began as a spiritual and social movement grew, by 2012, into a registered organisation — Paras Parivaar Pvt. Ltd. — and the Paras Parivaar Charitable Trust.",
+    "Bharatiya Akhand Avijit Party carries forward the community work of Paras Parivaar, founded in 2008 to serve society and Sanatan Dharma. What began as a spiritual and social movement grew, by 2012, into a registered organisation — Paras Parivaar Pvt. Ltd. — and the Paras Parivaar Charitable Trust.",
     "The party's guiding vision is a society free from hunger, free from conflict over religion and caste, and united by love, goodwill, and humanity.",
     "Under the banner of Dera Nasib Da, the organisation runs a langar (free community meal) every Tuesday and Saturday for the poor and needy, and distributes sacred water to devotees.",
   ],
