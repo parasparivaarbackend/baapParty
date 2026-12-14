@@ -1,16 +1,12 @@
 
-<?xml version="1.0" encoding="UTF-8"?>
-
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <!-- Homepage -->
   <url>
     <loc>https://bharatiyaavijitaawazparty.com/</loc>
     <lastmod>2026-12-07T11:18:04+00:00</lastmod>
     <priority>1.0</priority>
   </url>
 
-  <!-- Main Pages -->
   <url>
     <loc>https://bharatiyaavijitaawazparty.com/volunteer</loc>
     <lastmod>2026-12-07T11:18:04+00:00</lastmod>
@@ -72,7 +68,6 @@
     <priority>0.8</priority>
   </url>
 
-  <!-- Manifesto Detail Pages -->
   <url>
     <loc>https://bharatiyaavijitaawazparty.com/manifesto/good-nutrition-for-every-child</loc>
     <lastmod>2026-12-07T11:18:04+00:00</lastmod>
@@ -164,7 +159,6 @@
     <priority>0.64</priority>
   </url>
 
-  <!-- Youth Pages -->
   <url>
     <loc>https://bharatiyaavijitaawazparty.com/youth/education</loc>
     <lastmod>2026-12-07T11:18:04+00:00</lastmod>
@@ -196,7 +190,6 @@
     <priority>0.64</priority>
   </url>
 
-  <!-- PDF Documents -->
   <url>
     <loc>https://bharatiyaavijitaawazparty.com/Party%20Savidhan.pdf</loc>
     <lastmod>2026-12-05T12:24:23+00:00</lastmod>
