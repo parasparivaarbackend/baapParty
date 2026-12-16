@@ -4,14 +4,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Trash2, X } from 'lucide-react';
 import { ConfirmDialog, Button } from './ui';
 
-/**
- * Multi-select for admin lists.
- *
- *   const bulk = useBulkSelect(items);               // items need an `id`
- *   <BulkCheckbox checked={bulk.isSelected(id)} onChange={() => bulk.toggle(id)} />
- *   <BulkCheckbox header checked={bulk.allSelected} indeterminate={bulk.someSelected} onChange={bulk.toggleAll} />
- *   <BulkBar bulk={bulk} onDelete={...} />
- */
 export function useBulkSelect(items = []) {
   const [selected, setSelected] = useState(() => new Set());
   const ids = useMemo(() => items.map((i) => i.id).filter(Boolean), [items]);
@@ -87,12 +79,7 @@ export async function bulkDelete(basePath, ids, concurrency = 5) {
   return { deleted: ids.length - failed.length, failed };
 }
 
-/**
- * Wires the confirm dialog + request together:
- *   const del = useBulkDelete({ basePath: '/api/events', bulk, onDone: load, noun: 'event' });
- *   <BulkBar bulk={bulk} onDelete={del.ask} />
- *   {del.dialog}
- */
+
 export function useBulkDelete({ basePath, bulk, onDone, noun = 'item' }) {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
