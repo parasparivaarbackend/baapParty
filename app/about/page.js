@@ -30,7 +30,7 @@ const visionPoints = [/* ...same... */];
 const missionPoints = [/* ...same... */];
 
 // Reusable Heading component — har jagah same underline style
-function SectionHeading({ children }: { children: React.ReactNode }) {
+function SectionHeading({ children }) {
   return (
     <h2 className="font-display text-xl font-extrabold leading-snug text-ink break-words sm:text-3xl md:text-4xl">
       <span className="relative inline-block pb-2 after:absolute after:bottom-0 after:left-0 after:h-1 after:w-full after:rounded-full after:bg-banyan">
