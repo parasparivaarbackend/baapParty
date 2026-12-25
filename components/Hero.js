@@ -27,13 +27,20 @@ export default function Hero() {
             {t("The People's Voice · The People's Right")}
           </span>
 
-          <h1 className="mt-6 font-display text-[2.2rem] font-extrabold leading-[1.1] text-ink sm:text-5xl lg:text-[3.3rem]">
+          {/* <h1 className="mt-6 font-display text-[2.2rem] font-extrabold leading-[1.1] text-ink sm:text-5xl lg:text-[3.3rem]">
             {t("I do not want to be a ")}{" "}
             <span className="text-banyan">{t("leader;")}</span>
             <br />
             <span className="text-saffron">{t("I want to create")}</span>
             <br />
             <span className="text-saffron">{t("leadership.")}</span>
+          </h1> */}
+
+          <h1 className="mt-6 font-display text-[2.2rem] font-extrabold leading-[1.1] text-ink sm:text-5xl lg:text-[3.3rem]">
+            {t("BAAP Party – Empowering People ")}{" "}
+            <span className="text-banyan">{t("Inspiring Leadership,")}</span>
+            <br />
+            <span className="text-saffron">{t("Shaping India's Future.")}</span>
           </h1>
 
           {/* <p className="mt-6 max-w-xl text-xl font-medium leading-relaxed text-ink-soft sm:text">
@@ -48,7 +55,7 @@ export default function Hero() {
             </h2>
             <span className="text-xl font-medium text-ink-soft sm:text-lg">
               {t(
-                "is an Indian political party committed to empowering citizens and creating future leaders. Explore the BAAP Party vision, leadership, and membership opportunities. Join BAAP Party India to support public welfare, equality, youth empowerment, and national development."
+                "is an Indian political party. Its stated areas of focus include public welfare, equality, youth empowerment, and national development. Explore information about the party’s vision, leadership, and membership.",
               )}
             </span>
           </div>
@@ -127,7 +134,7 @@ export default function Hero() {
             </p>
             <p className="text-[11px] text-ivory/70">
               {t("Villages reached this year")}
-            </p> 
+            </p>
           </motion.div>
         </motion.div>
       </div>

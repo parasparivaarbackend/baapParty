@@ -11,8 +11,11 @@ import MsgSection from '@/components/MsgSection';
 
 // ✅ होम पेज के अपडेटेड Meta Tags
 export const metadata = {
-  title: "Bharatiya Avijit Aawaz Party | Political Party for Public Welfare in Delhi & Punjab, India",
-  description: "Bharatiya Avijit Aawaz Party (BAAP Party) promotes education, employment, equality and social justice in Delhi, Punjab and across India.",
+  title: "BAAP Party | Bharatiya Avijit Aawaz Party",
+  // title:
+  //   "Bharatiya Avijit Aawaz Party | Political Party for Public Welfare in Delhi & Punjab, India",
+  description:
+    "Bharatiya Avijit Aawaz Party (BAAP Party) promotes education, employment, equality and social justice in Delhi, Punjab and across India.",
   keywords: [
     "Bharatiya Avijit Aawaz Party",
     "BAAP Party",
@@ -24,14 +27,14 @@ export const metadata = {
     "BAAP Party leadership",
     "BAAP Political Party",
     "Join BAAP Party",
-    "Political Party in India"
+    "Political Party in India",
   ],
   icons: {
-    icon: '/favicon.ico',
+    icon: "/favicon.ico",
   },
   // ✅ Canonical URL yahan add kiya gaya hai
   alternates: {
-    canonical: 'https://bharatiyaavijitaawazparty.com/',
+    canonical: "https://bharatiyaavijitaawazparty.com/",
   },
 };
 
